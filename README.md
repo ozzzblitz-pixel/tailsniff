@@ -10,9 +10,13 @@ risk 0–100** with named evidence for every factor, a clear verdict
 Built for the **Long Tail hackathon** (Superteam Earn × CoinGecko API),
 AI Agents track.
 
-> Screenshots (home, clean report, avoid verdict, mobile, and a live BONK
-> report on real CoinGecko Analyst data) are in the demo video and the
-> live demo; run it locally below to see the evidence board yourself.
+![Tailsniff home](screenshots/01-home.png)
+
+![Live BONK report on real CoinGecko Analyst data](screenshots/05-report-live-bonk.png)
+
+![Avoid verdict report](screenshots/03-report-avoid.png)
+
+![Mobile evidence board](screenshots/04-mobile.png)
 
 ## Why this exists
 
