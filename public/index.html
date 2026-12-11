@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailsniff — Solana long-tail token due-diligence agent</title>
+<meta name="description" content="Paste a Solana mint. The agent pulls CoinGecko onchain data and scores rug risk 0-100 with evidence per factor.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='42' fill='%23ffb224'/><circle cx='50' cy='50' r='16' fill='%23101214'/></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="eye"></span> TAILSNIFF</div>
+  <div class="mode" id="modeBadge">checking data mode…</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>51 million tokens onchain.<br>Most of the tail bites.</h1>
+    <p class="sub">Paste a Solana mint. The agent pulls <strong>CoinGecko</strong> onchain data — pools, trades,
+    holders, authorities — and scores <strong>rug risk 0–100</strong> with the evidence for every factor.
+    It screens structure, not destiny: no price predictions, ever.</p>
+
+    <form id="analyzeForm" autocomplete="off">
+      <div class="inputWrap">
+        <input id="mintInput" type="text" inputmode="search"
+          placeholder="Mint address, or search a token name…" aria-label="Solana mint address or token search">
+        <button type="submit" id="goBtn">Sniff it</button>
+      </div>
+      <div id="searchResults" class="searchResults" hidden></div>
+    </form>
+    <div class="examples" id="examples"></div>
+    <p class="error" id="errorBox" hidden></p>
+  </section>
+
+  <section id="working" class="working" hidden>
+    <div class="step" data-step>Pulling pools &amp; liquidity…</div>
+    <div class="step" data-step>Checking mint / freeze authority…</div>
+    <div class="step" data-step>Reading holder concentration…</div>
+    <div class="step" data-step>Scoring trading pattern &amp; price path…</div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="reportHead">
+      <div>
+        <h2 id="tokenName">—</h2>
+        <div class="mintLine" id="tokenMint">—</div>
+        <div class="statRow" id="statRow"></div>
+      </div>
+      <div class="gaugeBox">
+        <svg viewBox="0 0 200 120" class="gauge" aria-hidden="true">
+          <path d="M20 105 A85 85 0 0 1 180 105" fill="none" stroke="#26292e" stroke-width="14" stroke-linecap="round"/>
+          <path id="gaugeArc" d="M20 105 A85 85 0 0 1 180 105" fill="none" stroke="#ffb224" stroke-width="14" stroke-linecap="round"
+            stroke-dasharray="267" stroke-dashoffset="267"/>
+        </svg>
+        <div class="scoreNum" id="scoreNum">–</div>
+        <div class="scoreLabel">rug risk / 100</div>
+        <div class="stamp" id="verdictStamp">—</div>
+      </div>
+    </div>
+
+    <p class="verdictLine" id="verdictLine"></p>
+    <div class="narrative" id="narrative"></div>
+
+    <h3 class="sectionTitle">Evidence board</h3>
+    <div class="factors" id="factors"></div>
+
+    <h3 class="sectionTitle">Price path <span class="dim">(hourly, deepest pool)</span></h3>
+    <canvas id="spark" width="900" height="220"></canvas>
+
+    <h3 class="sectionTitle">Pools</h3>
+    <div class="pools" id="pools"></div>
+
+    <p class="limits">Honest limits: winners have no reliable entry profile and clean scores have rugged before.
+    This agent flags the structural setups rugs need — thin liquidity, concentrated holders, live mint authority,
+    manufactured volume — so you can skip the worst of them. It cannot tell you what moons.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a></span>
+  <span class="dot">·</span><span>Built for the Long Tail hackathon (Superteam Earn × CoinGecko API)</span>
+  <span class="dot">·</span><span>Not financial advice</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
