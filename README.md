@@ -1,5 +1,7 @@
 # Tailsniff — AI due-diligence agent for Solana long-tail tokens
 
+**Live demo:** https://tailsniff-production.up.railway.app
+
 **51 million tokens onchain. Most of the tail bites.**
 
 Paste a Solana mint address. Tailsniff pulls CoinGecko onchain data — pools,
